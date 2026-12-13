@@ -1,0 +1,13 @@
+{
+  "sum": "349d981d473ea43b",
+  "dependencySources": {
+    "dependencies": {},
+    "devDependencies": {
+      "@tailwindcss/cli": "rusty-poison",
+      "mermaid": "rusty-poison",
+      "pagefind": "rusty-poison",
+      "svg-pan-zoom": "rusty-poison",
+      "tailwindcss": "rusty-poison"
+    }
+  }
+}

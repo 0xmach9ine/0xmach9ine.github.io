@@ -1,0 +1,13 @@
+{{/* Tailwind v4 pipeline via Hugo's css.TailwindCSS pipe.
+
+     We feed main.css (which `@import "tailwindcss"` and our @theme/@layer)
+     through Tailwind, then minify in production and fingerprint in every environment. */}}
+
+{{ $entry := resources.Get "css/main.css" | resources.ExecuteAsTemplate "css/main.gen.css" . }}
+{{ $opts := dict
+  "minify" hugo.IsProduction
+  "optimize" hugo.IsProduction
+}}
+{{ $css := $entry | css.TailwindCSS $opts }}
+{{ $css = $css | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $css.Data.Integrity }}"{{ end }}>

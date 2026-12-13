@@ -1,0 +1,63 @@
+name: Build and deploy Hugo
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.172.0
+      TZ: America/Los_Angeles
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - name: Install Hugo Extended
+        shell: bash
+        run: |
+          set -euo pipefail
+          release_url="https://github.com/gohugoio/hugo/releases/download/v$HUGO_VERSION"
+          archive="hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 "$release_url/$archive" --output "$archive"
+          curl --fail --silent --show-error --location --retry 3 "$release_url/hugo_${HUGO_VERSION}_checksums.txt" --output hugo-checksums.txt
+          grep -F "  $archive" hugo-checksums.txt | sha256sum --check -
+          tar -xzf "$archive" hugo
+          mkdir -p "$RUNNER_TEMP/hugo-bin"
+          install -m 0755 hugo "$RUNNER_TEMP/hugo-bin/hugo"
+          echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run build
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

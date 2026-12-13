@@ -1,0 +1,11 @@
+<nav class="crumbs" aria-label="Breadcrumb">
+    <a href="{{ .Site.Home.RelPermalink }}" class="seg">~</a>
+    {{ range .Ancestors.Reverse }}
+        {{ if not .IsHome }}
+            <span class="sep">/</span>
+            <a href="{{ .RelPermalink }}" class="seg">{{ .LinkTitle | lower }}</a>
+        {{ end }}
+    {{ end }}
+    <span class="sep">/</span>
+    <span class="seg current" aria-current="page">{{ path.Base .RelPermalink }}</span>
+</nav>

@@ -1,0 +1,32 @@
+baseURL = "https://lalithnayan.com/"
+locale = "en-us"
+title = "Lalith Nayan"
+theme = "rusty-poison"
+
+[params]
+github_url = "https://github.com/0xmach9ine"
+linkedin_url = "https://www.linkedin.com/in/lalithmachiraju"
+brand = "Lalith Nayan"
+brand_image = "/assets/media/hero-cogito-enhanced.png"
+tagline = "Cogito, ergo sum"
+prompt = "~/0xmach9ine $"
+showDarkLight = true
+front_page_content = ["posts", "research"]
+menu = [
+  {Name = "write-ups", URL = "/write-ups/", HasChildren = false},
+  {Name = "research", URL = "/research/", HasChildren = false},
+  {Name = "about", URL = "/about/", HasChildren = false}
+]
+
+[security.exec]
+allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
+
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 4

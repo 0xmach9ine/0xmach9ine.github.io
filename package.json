@@ -1,0 +1,9 @@
+{
+  "workspaces": [
+    "packages/hugoautogen"
+  ],
+  "scripts": {
+    "build": "hugo --gc --minify --cleanDestinationDir && npm run search",
+    "search": "pagefind --site public"
+  }
+}
