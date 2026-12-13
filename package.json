@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.2.4",
-    "tailwindcss": "4.2.4",
+    "tailwindcss": "4.3.5",
     "mermaid": "12.4.1",
     "svg-pan-zoom": "3.6.2",
     "pagefind": "1.5.2"
