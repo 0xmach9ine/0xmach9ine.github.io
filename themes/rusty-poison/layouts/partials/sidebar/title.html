@@ -1,0 +1,11 @@
+<div class="panel-brand">
+    {{ with (or .Site.Params.remote_brand_image .Site.Params.brand_image) }}
+        <a href="{{ $.Site.Home.RelPermalink }}" aria-label="Home">
+            <img src="{{ . }}" alt="{{ $.Site.Params.brand | default $.Site.Title }}" width="60" height="60">
+        </a>
+    {{ end }}
+    <div class="prompt"><a href="{{ .Site.Home.RelPermalink }}">{{ .Site.Params.prompt }}</a></div>
+    {{ with .Site.Params.tagline }}
+        <p class="lead">{{ . | safeHTML }}</p>
+    {{ end }}
+</div>

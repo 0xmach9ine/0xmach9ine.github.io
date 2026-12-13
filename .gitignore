@@ -1,4 +1,8 @@
 *.ghost.*.json
 .DS_Store
 Thumbs.db
-
+/.tools/
+/node_modules/
+/public/
+/resources/_gen/
+/.hugo_build.lock

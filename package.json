@@ -1,0 +1,15 @@
+{
+  "name": "lalithnayan-blog",
+  "private": true,
+  "scripts": {
+    "build": "hugo --gc --minify --cleanDestinationDir && npm run search",
+    "search": "pagefind --site public"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.2.4",
+    "tailwindcss": "4.2.4",
+    "mermaid": "12.4.1",
+    "svg-pan-zoom": "3.6.2",
+    "pagefind": "1.5.2"
+  }
+}
