@@ -6,7 +6,7 @@
     "search": "pagefind --site public"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "4.2.4",
+    "@tailwindcss/cli": "4.3.5",
     "tailwindcss": "4.2.4",
     "mermaid": "12.4.1",
     "svg-pan-zoom": "3.6.2",
